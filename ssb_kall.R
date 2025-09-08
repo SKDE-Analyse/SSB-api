@@ -1,8 +1,8 @@
-###############################
-# Kode for hente ut 
-# befolkningsfremskrivingstall
-# fra SSB (tabell 13600)
-###############################
+###################################
+# Kode for hente ut               #
+# befolkningsfremskrivingstall    #
+# fra SSB fra 2024 (tabell 14288) #
+###################################
 
 library(magrittr)
 
@@ -12,7 +12,7 @@ Sys.setenv(http_proxy="http://www-proxy.helsenord.no:8080")
 Sys.setenv(https_proxy="http://www-proxy.helsenord.no:8080")
 
 
-url <- "https://data.ssb.no/api/v0/no/table/13600"
+url <- "https://data.ssb.no/api/v0/no/table/14288"
 
 meta <- PxWebApiData::ApiData(url, returnMetaData = TRUE)
 
@@ -31,7 +31,6 @@ for (i in meta) {
   }
 }
 
-rm(all_data)
 for (i in aarstall$values) {
   befdata <- PxWebApiData::ApiData(url, ContentsCode = c("Personer",
                                                          "Personer1",
@@ -58,8 +57,4 @@ for (i in aarstall$values) {
   }
 }
 
-unique(all_data$komnr)
-
-write.table(all_data, file = paste0("beffremskriv_", format(Sys.Date(), "%Y"),".csv"), fileEncoding = "UTF-8", row.names = FALSE, dec = ".", sep = ";", quote = FALSE)
-
-
+write.table(all_data, file = "beffremskriv_2024.csv", fileEncoding = "UTF-8", row.names = FALSE, dec = ".", sep = ";", quote = FALSE)
